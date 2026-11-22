@@ -344,6 +344,63 @@
 <script>
 const entries = [
   {
+    date: "2026-11-22",
+    title: "22 de noviembre de 2026",
+    member: "Carlos Silva",
+    author: "Claude",
+    xpacio: "",
+    sections: [
+      {
+        heading: "Que se hizo",
+        items: [
+          "Rutina programada de cierre ejecutada por una sesion remota de Claude Code en el entorno cloud, sobre el checkout <code>/home/user/18.-diario/</code> (rama <code>main-i03ch0</code>).",
+          "Se ejecuto <code>git fetch origin main</code> y se verifico que <code>origin/main</code> termina en <code>78b26dc chore: actualizar repos.html 2026-11-22 [skip ci]</code>.",
+          "Se comprobo que el unico commit del dia 2026-11-22 en este repo es el push automatico de <code>repos.html</code> por <code>github-actions[bot]</code> a las <code>13:08:10 UTC</code>.",
+          "Se creo esta entrada <code>2026-11-22.md</code> y se actualizo <code>index.html</code> para que la fecha aparezca en la UI publica."
+        ]
+      },
+      {
+        heading: "Que se valido",
+        items: [
+          "<code>git log --all --since='2026-11-22 00:00:00' --until='2026-11-22 23:59:59' --date=iso --oneline</code> devolvio una sola linea: <code>78b26dc chore: actualizar repos.html 2026-11-22 [skip ci]</code>.",
+          "<code>date '+%Y-%m-%d %H:%M:%S %Z %z'</code> devolvio <code>2026-11-22 22:10:38 UTC +0000</code> en el entorno remoto.",
+          "El diff <code>git diff 78b26dc~1 78b26dc -- repos.html</code> confirma que la Action regenero el contador de <code>18.-diario</code> (992 to 993 commits) y el de <code>32.-ConsejoAdmiraNextGame</code> (2140 to 2197 commits, 95 to 100 pushes), con el sello <code>generado 2026-11-22</code>.",
+          "Antes de crear esta entrada, <code>ls 2026-11-*.md</code> devolvia vacio: no habia aun fichero diario para noviembre de 2026."
+        ]
+      },
+      {
+        heading: "Avances",
+        items: [
+          "La fecha <code>2026-11-22</code> queda registrada con su propia entrada, cumpliendo la regla 1-2-3 (un fichero por fecha, sin mezclar dias).",
+          "<code>index.html</code> queda alineado con el fichero del dia para que la UI publica muestre la entrada nueva sin depender solo del commit automatico de <code>repos.html</code>."
+        ]
+      },
+      {
+        heading: "Problemas encontrados",
+        items: [
+          "El diario tiene un salto largo sin entradas manuales: la ultima entrada previa en <code>index.html</code> era <code>2026-09-03</code> y el ultimo fichero <code>.md</code> en disco antes de hoy era <code>2026-09-16.md</code>. Esta corrida no intenta rellenar retroactivamente ese tramo; solo documenta hoy, como pide la rutina (si un dia no se ha hecho nada se documenta y ya esta).",
+          "El acceso GitHub de esta sesion esta limitado a <code>csilvasantin/18.-diario</code>, por lo que no se puede inspeccionar directamente la actividad en otros repos; la foto de actividad externa se toma del diff de <code>repos.html</code> generado por la Action."
+        ]
+      },
+      {
+        heading: "Decisiones tomadas",
+        items: [
+          "Registrar hoy como dia sin trabajo manual de Claude Code en este repo, mas alla del commit automatico de <code>repos.html</code> por GitHub Actions y del propio cierre programado.",
+          "No tocar <code>repos.html</code> manualmente: la Action lo mantiene al dia y el commit del dia ya esta en <code>origin/main</code>.",
+          "No reconstruir las fechas intermedias entre <code>2026-09-16</code> y hoy: la rutina es de cierre diario, no de reescritura historica."
+        ]
+      },
+      {
+        heading: "Siguientes pasos",
+        items: [
+          "Hacer <code>git add 2026-11-22.md index.html</code>, crear el commit <code>Diario 2026-11-22 [Claude]</code> en la rama <code>main-i03ch0</code> y publicar con <code>git push -u origin main-i03ch0</code>.",
+          "Verificar que <a href='https://csilvasantin.github.io/18.-diario/' target='_blank'>https://csilvasantin.github.io/18.-diario/</a> y <a href='https://csilvasantin.github.io/18.-diario/repos.html' target='_blank'>https://csilvasantin.github.io/18.-diario/repos.html</a> responden despues del merge del PR a <code>main</code>.",
+          "Abrir pull request a <code>main</code> para que el flujo habitual del repo mergee el cierre del dia."
+        ]
+      }
+    ]
+  },
+  {
     date: "2026-09-03",
     title: "3 de septiembre de 2026",
     member: "Carlos Silva",
