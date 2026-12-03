@@ -344,6 +344,69 @@
 <script>
 const entries = [
   {
+    date: "2026-11-21",
+    title: "21 de noviembre de 2026",
+    member: "Carlos Silva",
+    author: "Claude",
+    xpacio: "",
+    sections: [
+      {
+        heading: "Que se hizo",
+        items: [
+          "Se ejecuto la rutina <code>CERRAR-EL-DIA.md</code> desde una sesion programada automatica de Claude Code (entorno remoto en la nube) sobre el checkout <code>/home/user/18.-diario/</code> en la rama <code>main-8d67p6</code>, a ultima hora del <code>2026-11-21</code>.",
+          "Se leyeron <code>CLAUDE.md</code> y <code>CERRAR-EL-DIA.md</code> del repo <code>18.-diario</code> para aplicar la rutina literal, y se verifico el estado del checkout con <code>git status</code>, <code>git log --oneline -10</code> y <code>ls</code>.",
+          "Se consulto la actividad del dia del usuario en GitHub mediante <code>gh api -X GET search/commits -f q=\"author:csilvasantin author-date:2026-11-21\"</code> para distinguir que repos tuvieron trabajo humano real y resumirlos.",
+          "Se creo la entrada <code>2026-11-21.md</code> con las seis secciones numeradas exigidas por la rutina, y se actualizo <code>index.html</code> para que la fecha aparezca en la UI publica.",
+          "Se preparo commit + push sobre la rama de trabajo <code>main-8d67p6</code> (rama designada por el harness de sesion programada) y la apertura de un PR en borrador contra <code>main</code>."
+        ]
+      },
+      {
+        heading: "Que se valido",
+        items: [
+          "<code>git status</code> sobre <code>/home/user/18.-diario/</code> devolvio working tree limpio en la rama <code>main-8d67p6</code>.",
+          "<code>git log --oneline -10</code> confirmo que el ultimo commit del repo era <code>7e25b16 chore: actualizar repos.html 2026-11-21 [skip ci]</code> de <code>github-actions[bot]</code>, precedido por la serie diaria de actualizaciones automaticas de <code>repos.html</code> desde el <code>2026-11-02</code>.",
+          "<code>ls 2026-11-*.md</code> no devolvio ningun fichero antes de empezar: el ultimo diario escrito era <code>2026-09-16.md</code>.",
+          "La consulta <code>search/commits</code> en GitHub devolvio 157 commits de <code>csilvasantin</code> del dia, distribuidos como <code>admira-next-web: 69</code>, <code>32.-ConsejoAdmiraNextGame: 59</code>, <code>admira-tv: 14</code>, <code>ainimation: 9</code>, <code>admira-studio: 5</code> y <code>admira-store: 1</code>."
+        ]
+      },
+      {
+        heading: "Avances",
+        items: [
+          "<strong>admira-next-web</strong> (69 commits): iteracion intensiva de la <strong>Calculadora</strong> de precios v8 a v14+ (5 cajas de precio en fila y configurador, fichas Good/Better/Best descriptivas, SLA sin sustitucion de player, suite Premium con admira.app, admira.biz en Business, precio grande por pantalla, maximo 20.000 pantallas y 1.000 por defecto, fichas con funcionalidades primero y soporte acumulativo).",
+          "<strong>32.-ConsejoAdmiraNextGame</strong> (59 commits): trabajo mayor en <strong>DeepAgents</strong>, <strong>Consumos</strong> y <strong>barra superior</strong> (sellos r222 a r234/r242, pastilla de proyecto real por agente, /control por posicion del monitor, odometro de tokens vivo con escala por pico 24 h, minimo 100 k/250 k tokens/hora por app abierta, borde = abierto y punto = actividad por maquina, barra superior unica con Opciones a la izquierda y DeepAgents antes de Consumo, seccion Comunicaciones Leyendas-Coetaneos, motor de ask en Cloudflare, failover de fleet-proxy en 530/1016/1033 y acciones deepagentapp open/quit para Claude y ChatGPT/Codex desde la foto del agente).",
+          "<strong>admira-tv</strong> (14 commits): integracion del <strong>Galleon/Corsair</strong> fisico (cola de #corsair respetando #prioridadN, representacion del Corsair por telemetria de reproduccion, lectura de presencia USB manteniendo ficha, teclado de 12 teclas y ruedas virtuales interactivas, reproduccion de prioridades 0/1/2 en pantalla de destino, recuperacion de tiles preview desde la pagina USB activa).",
+          "<strong>ainimation</strong> (9 commits): nuevo <strong>Director</strong> con preview en vivo sobre el gemelo digital del Galleon, gemelo del Corsair con captura de LCD y 12 teclas, identificacion de reconstruccion por telemetria y reubicacion de los gemelos digitales dentro de AInimation Studio con estilos empaquetados.",
+          "<strong>admira-studio</strong> (5 commits): <strong>Importador 1.0.7 a 1.0.9</strong> (import de enlaces publicos con Chrome, edicion de Voice Content Offers en movil, destino y prioridad de emision, titulos de contenido ES/EN, boton de importacion bajo Formatos, etiquetas de Stock en el idioma activo con prefijo fijo).",
+          "<strong>admira-store</strong> (1 commit): reubicacion de la navegacion de gemelos de objetos a AInimation Studio.",
+          "En el repo <code>18.-diario</code>, la rutina automatica de GitHub Actions <code>update-repos.yml</code> regenero <code>repos.html</code> a su hora programada (5am UTC) con el commit <code>7e25b16</code>."
+        ]
+      },
+      {
+        heading: "Problemas encontrados",
+        items: [
+          "No hubo actividad humana verificable en el repo <code>18.-diario</code> durante el dia <code>2026-11-21</code>, solo el commit automatico de <code>github-actions[bot]</code> regenerando <code>repos.html</code>.",
+          "El resumen del dia depende enteramente de <code>search/commits</code> de GitHub y de los titulos de commits/PRs; no se tiene acceso a los checkouts locales del usuario desde esta sesion remota."
+        ]
+      },
+      {
+        heading: "Decisiones tomadas",
+        items: [
+          "Documentar el dia con una entrada factual basada en la actividad GitHub verificable de los otros repos del usuario, en vez de dejar el <code>2026-11-21</code> sin registro, siguiendo la regla «si un dia en concreto no se ha hecho nada se documenta y ya esta».",
+          "Firmar la entrada como <code>[Claude]</code> por ser la IA que la genera desde la sesion programada, con <code>Carlos Silva</code> como responsable del trabajo humano documentado.",
+          "Agrupar la actividad del dia por repo y por linea de trabajo (Calculadora, DeepAgents/Consumos, Galleon/Corsair, Importador, Director) en vez de enumerar los 157 commits individuales."
+        ]
+      },
+      {
+        heading: "Siguientes pasos",
+        items: [
+          "Hacer <code>git add 2026-11-21.md index.html</code>, crear el commit <code>Diario 2026-11-21 [Claude]</code> y publicar con <code>git push origin main-8d67p6</code>.",
+          "Abrir un pull request en borrador contra <code>main</code> desde <code>main-8d67p6</code> con el titulo <code>Diario 2026-11-21 [Claude]</code>.",
+          "Verificar despues que <a href='https://csilvasantin.github.io/18.-diario/' target='_blank'>https://csilvasantin.github.io/18.-diario/</a> responde y muestra la nueva entrada del <code>2026-11-21</code> tras el merge, y que <a href='https://csilvasantin.github.io/18.-diario/repos.html' target='_blank'>https://csilvasantin.github.io/18.-diario/repos.html</a> sigue reflejando el estado actual de los repos."
+        ]
+      }
+    ]
+  },
+  {
     date: "2026-09-03",
     title: "3 de septiembre de 2026",
     member: "Carlos Silva",
