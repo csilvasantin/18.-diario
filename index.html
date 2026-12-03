@@ -344,6 +344,71 @@
 <script>
 const entries = [
   {
+    date: "2026-11-26",
+    title: "26 de noviembre de 2026",
+    member: "Carlos Silva",
+    author: "Claude",
+    xpacio: "",
+    sections: [
+      {
+        heading: "Que se hizo",
+        items: [
+          "Se ejecuto la rutina de cierre desde una sesion automatizada en la nube (cloud session Claude Code), scope limitado al repo <code>csilvasantin/18.-diario</code>, branch de trabajo <code>main-7p3q0f</code>.",
+          "Se verifico la actividad real del dia en GitHub con <code>gh api -X GET search/commits -f q='author:csilvasantin committer-date:2026-11-26'</code>, que devolvio 43 commits en cuatro repositorios: <code>32.-ConsejoAdmiraNextGame</code>, <code>admira-tv</code>, <code>admira-store</code> y <code>ainimation</code>.",
+          "En <code>32.-ConsejoAdmiraNextGame</code> se landearon features del escritorio Win95: ICQGram vuelve a mostrar «Leyendas» y «Actuales» con el cupo Grok Bot que QUEDA (t1399u, PR #519), clamp horizontal y playlist en Napster Inicio con Buscar editable (t1400u, PR #520), subcarpeta SteveWozniak en Miscelanea con la mision del 26-nov (t1401u, PR #522), carpetas ElonMusk (PR #525) y JensenHuang (PR #526), seccion DeepAgents plegable en ICQGram (PR #527), lanzadera de presentaciones AdmiraNeXT.com y PortAventuraNeXT.com (PR #528), zonas de Terminator en la lanzadera (PR #532) y apagado por zona de las salas de Terminator (PR #539).",
+          "Se corrigio en <code>32.-ConsejoAdmiraNextGame</code> que el cursor seguia visible en modo attract, Escena 0 y la sala de voz (t428u, PR #524); misma correccion propagada a <code>admira-tv</code> como <code>v.26.11.2026.r2.11:07: el cursor no se oculta en carteleria (t428u)</code> (PR #297).",
+          "En MCP se abrio silla Murati (Mira Murati, COO) con clave propia <code>MCP_KEY_MURATI</code> (PR #534) y se restringio el % usado de ICQGram a Leyendas y Actuales (PR #536).",
+          "En <code>admira-store</code> se mergeo la lanzadera AdmiraDesk del 20261126 (PR #277) y el control de estaticos para login (PR #278); en <code>admira-tv</code> se mergeo la lanzadera AdmiraDesk (PR #296); en <code>ainimation</code> se mergeo la lanzadera AdmiraDesk (PR #189).",
+          "Se creo <code>2026-11-26.md</code> y se actualizo <code>index.html</code> para incluir la entrada del dia en la UI publica del diario."
+        ]
+      },
+      {
+        heading: "Que se valido",
+        items: [
+          "<code>git status</code> en <code>/home/user/18.-diario</code> devolvio <code>nothing to commit, working tree clean</code> antes de crear la entrada, sobre branch <code>main-7p3q0f</code>.",
+          "<code>git log origin/main..origin/main-7p3q0f --oneline</code> devolvio los dos commits automaticos <code>d17b362 chore: actualizar repos.html 2026-11-26 [skip ci]</code> y <code>8a369ff chore: actualizar repos.html 2026-11-25 [skip ci]</code> que preceden a esta entrada manual.",
+          "<code>repos.html</code> aparece con cabecera <code>generado 2026-11-26</code> y fue regenerado por el workflow <code>update-repos.yml</code> sin intervencion manual.",
+          "<code>gh api repos/csilvasantin/18.-diario/commits</code> confirmo que el ultimo commit de la rama era <code>d17b362</code> del <code>2026-11-26T14:48:53Z</code>, y que <code>main-7p3q0f</code> solo diverge de <code>main</code> por los dos commits de <code>repos.html</code>.",
+          "La busqueda <code>search/commits</code> devolvio <code>total_count: 43</code> para <code>author:csilvasantin committer-date:2026-11-26</code>, con el primer commit a las 08:14 CET y el ultimo a las 14:39 CET."
+        ]
+      },
+      {
+        heading: "Avances",
+        items: [
+          "La fecha <code>2026-11-26</code> queda documentada en <code>2026-11-26.md</code> con las seis secciones numeradas, cerrando un hueco de entradas manuales desde <code>2026-09-16.md</code>.",
+          "<code>index.html</code> queda actualizado con la entrada del 26 de noviembre al principio del array <code>entries</code> para que aparezca primera en la UI publica.",
+          "El cierre se publica desde el branch <code>main-7p3q0f</code> y abrira PR en draft hacia <code>main</code> segun las reglas de la sesion remota."
+        ]
+      },
+      {
+        heading: "Problemas encontrados",
+        items: [
+          "El scope de GitHub de esta sesion esta limitado a <code>csilvasantin/18.-diario</code>, por lo que no se pudo abrir los otros repos directamente; la verificacion se hizo por <code>search/commits</code>, que solo lista commits sobre ramas por defecto y puede ocultar trabajo en ramas feature no mergeadas.",
+          "Entre <code>2026-09-17</code> y <code>2026-11-25</code> no hay entradas <code>.md</code> manuales en el diario; solo los commits automaticos diarios de <code>repos.html</code>. Esta entrada no intenta rellenar ese hueco: solo documenta el 2026-11-26.",
+          "El checkout canonico <code>/Users/csilvasantin/Claude/diario/</code> descrito en <code>CERRAR-EL-DIA.md</code> no es accesible desde la sesion remota; se trabaja sobre el checkout fresco del contenedor efimero."
+        ]
+      },
+      {
+        heading: "Decisiones tomadas",
+        items: [
+          "Firmar la entrada como <code>[Claude]</code> porque es Claude Code (Opus 4.7) el que ejecuta la rutina en la sesion automatizada.",
+          "No reconstruir actividad no verificada de los dias sin entrada entre 2026-09-17 y 2026-11-25; solo registrar lo comprobado hoy.",
+          "No tocar <code>repos.html</code>: lo regenera automaticamente el workflow <code>update-repos.yml</code> en cada push a la rama.",
+          "Publicar desde <code>main-7p3q0f</code> y abrir PR hacia <code>main</code> en draft, conforme a las reglas del entorno remoto."
+        ]
+      },
+      {
+        heading: "Siguientes pasos",
+        items: [
+          "Hacer <code>git add 2026-11-26.md index.html</code>, crear el commit <code>Diario 2026-11-26 [Claude]</code> y empujar con <code>git push -u origin main-7p3q0f</code>.",
+          "Abrir PR draft de <code>main-7p3q0f</code> hacia <code>main</code> via <code>gh api repos/csilvasantin/18.-diario/pulls</code> para que el usuario la revise y la fusione.",
+          "Verificar que <a href='https://csilvasantin.github.io/18.-diario/' target='_blank'>https://csilvasantin.github.io/18.-diario/</a> muestra la entrada del <code>2026-11-26</code> una vez fusionada en <code>main</code>.",
+          "Notificar al usuario via PushNotification con el enlace publico del diario y el de la PR."
+        ]
+      }
+    ]
+  },
+  {
     date: "2026-09-03",
     title: "3 de septiembre de 2026",
     member: "Carlos Silva",
