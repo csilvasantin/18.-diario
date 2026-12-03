@@ -344,6 +344,76 @@
 <script>
 const entries = [
   {
+    date: "2026-11-25",
+    title: "25 de noviembre de 2026",
+    member: "Carlos Silva",
+    author: "Claude",
+    xpacio: "",
+    sections: [
+      {
+        heading: "Que se hizo",
+        items: [
+          "Se ejecuto la rutina automatica <code>CERRAR-EL-DIA.md</code> desde una sesion programada de Claude Code (entorno remoto en la nube, modelo <code>claude-opus-4-7</code>), a las <code>22:10 UTC</code> del <code>2026-11-25</code>.",
+          "Se leyeron <code>CLAUDE.md</code> y <code>CERRAR-EL-DIA.md</code> locales del repo <code>18.-diario</code> para aplicar la rutina literal de cierre del dia.",
+          "Se hizo el pre-check con <code>git status</code>, <code>git branch --show-current</code>, <code>git log --since='2026-11-25 00:00' --until='2026-11-25 23:59:59'</code> y <code>date '+%Y-%m-%d %H:%M:%S %Z %z'</code> sobre el checkout <code>/home/user/18.-diario/</code>.",
+          "Se consulto via <code>gh api search/commits</code> la actividad humana de <code>author:csilvasantin</code> con <code>committer-date:2026-11-25</code> para no documentar el dia como \"sin actividad\" cuando si la habia en otros repos del usuario.",
+          "Se creo la entrada <code>2026-11-25.md</code> con las seis secciones numeradas y se actualizo <code>index.html</code> para que la fecha aparezca en la UI publica.",
+          "Se preparo commit + push a la rama de trabajo <code>main-2j4w3t</code> (rama designada por el harness de sesion programada) y draft PR contra <code>main</code>."
+        ]
+      },
+      {
+        heading: "Que se valido",
+        items: [
+          "El pre-check devolvio <code>On branch main-2j4w3t</code>, <code>nothing to commit, working tree clean</code>, confirmando que el checkout arrancaba limpio.",
+          "<code>date '+%Y-%m-%d %H:%M:%S %Z %z'</code> devolvio <code>2026-11-25 22:10:22 UTC +0000</code> en el entorno remoto.",
+          "<code>git log --since='2026-11-25 00:00'</code> sobre <code>18.-diario</code> devolvio un unico commit del dia en este repo: <code>8a369ff chore: actualizar repos.html 2026-11-25 [skip ci]</code> (GitHub Actions). El workflow <code>update-repos.yml</code> ya habia regenerado <code>repos.html</code> con la fecha del dia.",
+          "<code>gh api search/commits -f q='author:csilvasantin committer-date:2026-11-25'</code> devolvio actividad humana real en al menos cinco repos del usuario durante el dia: <code>admira-studio</code>, <code>ainimation</code>, <code>admira-tv</code>, <code>portaventura-next</code> y <code>32.-ConsejoAdmiraNextGame</code>.",
+          "<code>ls 2026-11-*.md</code> confirmo que no existia aun ningun <code>.md</code> de noviembre de 2026 en el repo; la ultima entrada Markdown previa es <code>2026-09-16.md</code>."
+        ]
+      },
+      {
+        heading: "Avances",
+        items: [
+          "La fecha <code>2026-11-25</code> queda registrada en un fichero propio con las seis secciones numeradas exigidas por la rutina, firmada como <code>[Claude]</code>.",
+          "<code>index.html</code> queda actualizado para que la entrada del <code>25 de noviembre de 2026</code> aparezca en la UI publica bajo los filtros <code>Todos</code> y <code>Claude</code>.",
+          "<code>repos.html</code> ya esta al dia con sello <code>2026-11-25</code> por accion del workflow automatico <code>update-repos.yml</code>, sin necesidad de regeneracion manual.",
+          "En <code>admira-studio</code>: Stock con videos largos y capitulos (PR #178), Importador 1.0.10 con metadatos / limite 1 GB / destino Winamp (PR #179), VozContenido+Stock+MacStudio V-H-V (PR #177).",
+          "En <code>ainimation</code>: gemelo 3D fisico del iPhone Duo en <code>/digital-twins/iphone-duo-fisico/</code>, telemetria iPhone Duo &harr; gemelos via <code>/api/twin-sync</code> (PR #183), Esc ensena escritorio de Windows 11 en los gemelos (PR #182), gemelo articulado del Galaxy Z Fold5 (PR #181), director-xperiencia pestana y e2e (PRs #186, #187, #188).",
+          "En <code>admira-tv</code>: <code>twin-sync</code> con fuente de la tapa del Duo <code>fuente-tv</code> / <code>fuente-win95</code> (PR #295), telemetria iPhone Duo &harr; gemelos con long-poll y tope (PR #294).",
+          "En <code>portaventura-next</code>: Esquema Netflix vivo con cada mundo abriendo su Xperiencia de la DMZ dentro del deck (PR #106).",
+          "En <code>32.-ConsejoAdmiraNextGame</code>: paquete amplio de Xperiencia Win95 &mdash; monitor CRT realista e interruptor del marco (PRs #481, #483), bloc de notas editable con menus y archivos de escritorio (PR #484), carpetas/accesos directos/pegar en escritorio (PR #492), protector de pantalla al pulsar reloj (PR #490), Xperiencia a pantalla completa desde Historico (PR #480), Explorador 95 con Ver/Detalles/Organizar y Papelera (PR #502), presencia ICQGram por cuenta de Grok Bot con grupos Leyendas y Actuales (PR #501), Netscape con pantalla completa (PR #505), Admira Media Player con maximizar/Esc/contador playlist y fallback CSS (PRs #508, #509), Napster busca catalogo real de <code>admira.studio</code> (PR #506), demo solo arranca desde Inicio&rarr;Ejecutar (PR #507), ICQGram con % de cupo Grok Bot (PR #510), Winamp carga pistas de Stock etiquetadas winamp (PR #498), webhook del consejero firmado al estilo Stripe con firma UTF-8 y Bearer (PRs #485, #486, #487, #489)."
+        ]
+      },
+      {
+        heading: "Problemas encontrados",
+        items: [
+          "La rutina canonica <code>CERRAR-EL-DIA.md</code> esta escrita para el repo <code>diario</code> (singular) en <code>/Users/csilvasantin/Claude/diario/</code> del Mac Mini con push directo a <code>origin/main</code>, pero esta sesion corre en un contenedor efimero remoto de Claude Code sobre <code>/home/user/18.-diario/</code>; se adapta al checkout disponible.",
+          "Las instrucciones del harness obligan a desarrollar en la rama <code>main-2j4w3t</code> y publicar via draft PR, no via <code>git push origin main</code>; se respeta el harness por encima del paso 4 textual de la rutina.",
+          "El entorno remoto solo tiene acceso de lectura/escritura al repo <code>18.-diario</code>, no a los otros repos donde ocurrio el trabajo humano del dia; la actividad se verifica via <code>gh api search/commits</code>, no via checkout.",
+          "Entre el ultimo cierre firmado en Markdown (<code>2026-09-16.md</code>) y hoy hay un hueco grande de fechas sin <code>.md</code> propio; esta rutina de cierre diario no backfillea dias pasados, solo documenta el dia en curso."
+        ]
+      },
+      {
+        heading: "Decisiones tomadas",
+        items: [
+          "Documentar el dia <code>2026-11-25</code> con una entrada real que resume la actividad humana verificada en otros repos, siguiendo la regla <code>si un dia en concreto no se ha hecho nada se documenta y ya esta</code> por su sentido, no al reves: hoy si hubo trabajo, asi que se registra.",
+          "Firmar la entrada como <code>[Claude]</code> porque la sesion que la crea es Claude Code (<code>claude-opus-4-7</code>), no Codex ni Yarig.ai.",
+          "Publicar via rama <code>main-2j4w3t</code> + draft PR en lugar de push directo a <code>main</code>, respetando las restricciones del entorno remoto de sesion programada.",
+          "No tocar <code>repos.html</code> a mano: el workflow diario <code>update-repos.yml</code> ya lo regenero con el sello <code>2026-11-25</code>.",
+          "No intentar backfillear las fechas sin <code>.md</code> entre <code>2026-09-17</code> y <code>2026-11-24</code>: el cierre del dia opera sobre el dia en curso, no reconstruye historico no verificado."
+        ]
+      },
+      {
+        heading: "Siguientes pasos",
+        items: [
+          "Verificar tras el merge del PR que <a href='https://csilvasantin.github.io/18.-diario/' target='_blank'>https://csilvasantin.github.io/18.-diario/</a> responde y muestra la nueva entrada del <code>2026-11-25</code>.",
+          "Comprobar que <a href='https://csilvasantin.github.io/18.-diario/repos.html' target='_blank'>https://csilvasantin.github.io/18.-diario/repos.html</a> sigue reflejando el estado actual de los repos con la fecha <code>2026-11-25</code>.",
+          "Mantener el ritmo diario de cierre automatico via sesion programada; cuando haya trabajo humano verificable del dia, resumirlo; cuando no lo haya, dejar constancia explicita de que el dia no tuvo cambios."
+        ]
+      }
+    ]
+  },
+  {
     date: "2026-09-03",
     title: "3 de septiembre de 2026",
     member: "Carlos Silva",
